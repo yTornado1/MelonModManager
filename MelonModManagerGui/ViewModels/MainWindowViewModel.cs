@@ -1,14 +1,13 @@
 ﻿using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using MelonModManagerGui.Classes;
 
-namespace MelonModManagerGui;
+namespace MelonModManagerGui.ViewModels;
 
-public class MainWindowViewModel
+public partial class MainWindowViewModel : ObservableObject
 {
-    public ObservableCollection<Game> Games { get; } = new()
-    {
-        new Game { Name = "Minecraft" },
-        new Game { Name = "Terraria" },
-        new Game { Name = "Stardew Valley" }
-    };
+    public ObservableCollection<Game> Games { get; set; } = new();
+
+    [ObservableProperty]
+    public partial Game? SelectedGame { get; set; }
 }

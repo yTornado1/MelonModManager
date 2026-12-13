@@ -8,13 +8,22 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Avalonia" Version="12.0.5"/>
-        <PackageReference Include="Avalonia.Desktop" Version="12.0.5"/>
-        <PackageReference Include="Avalonia.Themes.Fluent" Version="12.0.5"/>
-        <PackageReference Include="Avalonia.Fonts.Inter" Version="12.0.5"/>
+        <PackageReference Include="Avalonia" Version="12.1.4" />
+        <PackageReference Include="Avalonia.Desktop" Version="12.1.4" />
+        <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.4" />
+        <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.4" />
         <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
             <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
             <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
         </PackageReference>
+        <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+        <PackageReference Include="MessageBox.Avalonia" Version="12.1.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <None Remove="Assets\mmmlogo.png" />
+      <AvaloniaResource Include="Assets\mmmlogo.png" />
+      <None Remove="Assets\mmmlogo.ico" />
+      <AvaloniaResource Include="Assets\mmmlogo.ico" />
     </ItemGroup>
 </Project>

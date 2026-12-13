@@ -2,8 +2,206 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:MelonModManagerGui.ViewModels"
+        xmlns:models="using:MelonModManagerGui.Classes"
+        x:DataType="vm:MainWindowViewModel"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        Width="800"
+        Height="450"
+        WindowStartupLocation="CenterOwner"
         x:Class="MelonModManagerGui.MainWindow"
-        Title="MelonModManagerGui">
-    Welcome to Avalonia!
+        Title="MelonModManager"
+        Background="LightGreen"
+        CornerRadius="5"
+        CanResize="False"
+        Icon="/Assets/mmmlogo.ico">
+    <Window.Styles>
+        <Style Selector="MenuFlyoutPresenter">
+            <Setter Property="Background" Value="DarkSeaGreen"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="BorderBrush" Value="SeaGreen"/>
+            <Setter Property="BorderThickness" Value="5"/>
+        </Style>
+        <Style Selector="MenuItem">
+            <Setter Property="Background" Value="DarkSeaGreen"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"></Setter>
+        </Style>
+    </Window.Styles>
+    <Grid ColumnDefinitions="200, *"
+          RowDefinitions="50, *"
+          ShowGridLines="False">
+        <Border Background="DarkGreen"
+                BorderThickness="0,0,5,5"
+                BorderBrush="DarkSeaGreen">
+            <TextBlock Text="MelonModManager"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                       Padding="8, 0, 0, 0"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       FontSize="15" />
+        </Border>
+        <Border Grid.Row="0" Grid.Column="0"
+                BorderThickness="0,0,5,5"
+                BorderBrush="DarkSeaGreen">
+            <Image
+                Source="Assets/mmmlogo.png"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Margin="8, 8, 10, 8" />
+        </Border>
+        <ListBox Grid.Row="1" Grid.Column="0" ItemsSource="{Binding Games}"
+                 Background="Transparent"
+                 BorderThickness="0,0,5,0"
+                 BorderBrush="DarkSeaGreen">
+            <ListBox.Styles>
+                <Style Selector="ListBoxItem">
+                    <Setter Property="Padding" Value="0"></Setter>
+                    <Setter Property="Margin" Value="0,2"></Setter>
+                </Style>
+                <Style Selector="ListBoxItem:selected">
+                    <Setter Property="Background" Value="Transparent"/>
+                </Style>
+            </ListBox.Styles>
+
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="models:Game">
+                    <Button Content="{Binding Name}"
+                            Click="gameButton_OnClick"
+                            Background="LimeGreen"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            Padding="5"
+                            Margin="3,0,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Width="190"/>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <Border Grid.Row="0" Grid.Column="1"
+                Background="DarkGreen"
+                Height="50"
+                VerticalAlignment="Top"
+                Padding="4"
+                BorderThickness="0,0,0,5"
+                BorderBrush="DarkSeaGreen">
+            <StackPanel VerticalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="390">
+                <Grid ColumnDefinitions="*, *, *, *, *, *, *"
+                      ShowGridLines="False"
+                    VerticalAlignment="Center"
+                    ColumnSpacing="10"
+                    Margin="2">
+                    <Button Grid.Column="3" 
+                            Content="..."
+                            Background="ForestGreen"
+                            Foreground="White">
+                        <Button.Flyout>
+                            <MenuFlyout>
+                                <MenuItem Header="Open Game Folder"
+                                          Click="OpenGameButton_OnClick"/>
+                                <MenuItem Header="Open MelonLoader Log"
+                                          Click="openMelonLog_OnClick"/>
+                                <Separator/>
+                                <MenuItem Header="Remove Game"
+                                          Click="deleteGameButton_OnClick"
+                                          Foreground="Red"/>
+                            </MenuFlyout>
+                        </Button.Flyout>
+                    </Button>
+                    <Button Grid.Column="1" Name="AddGameButton"
+                            Click="addGameButton_OnClick"
+                            Content="Add Game"
+                            Background="ForestGreen"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            VerticalAlignment="Center"
+                            HorizontalContentAlignment="Center"
+                            Width="100" />
+                    <Button Grid.Column="0" Name="LaunchGameButton"
+                            Click="LaunchGameButton_OnClickGameButton_OnClick"
+                            Content="Launch Game"
+                            Background="YellowGreen"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            VerticalAlignment="Center"
+                            HorizontalContentAlignment="Center"
+                            Width="120"/>
+                    <Button Grid.Column="2" Name="AddModButton"
+                            Content="Add Mod"
+                            Click="addModButton_OnClick"
+                            Background="ForestGreen"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            VerticalAlignment="Center"
+                            HorizontalContentAlignment="Center"
+                            Width="100" />
+                    <TextBox Grid.Column="4" Name="ModSearchBox"
+                             Width="120"
+                             BorderBrush="SeaGreen"
+                             BorderThickness="1"
+                             Background="DarkSeaGreen"
+                             Foreground="White"
+                             PlaceholderText="Search"
+                             PlaceholderForeground="White"
+                             AcceptsReturn="False"
+                             AcceptsTab="False"
+                             TextChanged="ModSearchBox_OnTextChanged"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+        <Border Grid.Row="1" Grid.Column="1"
+                DragDrop.AllowDrop="True"
+                DragDrop.Drop="OnDrop"
+                DragDrop.DragOver="OnDragOver">
+            <Grid>
+                <ListBox ItemsSource="{Binding SelectedGame.Mods}"
+                         Background="Transparent"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         SelectionMode="Single"
+                         SelectedIndex="-1">
+                    
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="models:Mod">
+                            <Border Background="DarkOliveGreen"
+                                    Height="45"
+                                    CornerRadius="5">
+
+                                <Grid ColumnDefinitions="*,Auto, Auto"
+                                      Margin="5"
+                                      ColumnSpacing="5"
+                                      ShowGridLines="False">
+
+                                    <TextBlock Text="{Binding Name}"
+                                               Foreground="White"
+                                               FontWeight="Bold"
+                                               FontSize="20"
+                                               VerticalAlignment="Center" />
+
+                                    <Button Grid.Column="2"
+                                            Content="Delete Mod"
+                                            Click="removeModButton_OnClick"
+                                            Background="#eb4034"
+                                            Foreground="White"
+                                            CornerRadius="7" />
+                                    <Button Grid.Column="1"
+                                            Content="{Binding ModState}"
+                                            Click="toggleModButton_OnClick"
+                                            Background="{Binding ModColor}"
+                                            Foreground="White"
+                                            CornerRadius="7" />
+
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+
+                </ListBox>
+            </Grid>
+        </Border>
+    </Grid>
 </Window>
